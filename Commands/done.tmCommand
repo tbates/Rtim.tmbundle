@@ -55,7 +55,7 @@ print nl if nl
 	<key>outputLocation</key>
 	<string>replaceInput</string>
 	<key>scope</key>
-	<string>source.r, text.html.markdown, text.plain</string>
+	<string>source.r</string>
 	<key>tabTrigger</key>
 	<string>done</string>
 	<key>uuid</key>

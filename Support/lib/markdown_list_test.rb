@@ -214,6 +214,102 @@ check('list to todos converts markers and plain lines') do
 	assert_equal("", MarkdownList.list_to_todos(""))
 end
 
+check('task on a blank line starts a box at column 0') do
+	assert_equal("- [ ] $0\n",
+		MarkdownList.insert_task("\n", 0, 0))
+end
+
+check('task aligns with the list above') do
+	assert_equal("* a\n  * b\n  - [ ] $0\n",
+		MarkdownList.insert_task("* a\n  * b\n\n", 2, 0))
+end
+
+check('task under a numbered item uses its indent and a box') do
+	assert_equal("1. a\n   2. b\n   - [ ] $0\n",
+		MarkdownList.insert_task("1. a\n   2. b\n\n", 2, 0))
+end
+
+check('task excises a typed trigger') do
+	assert_equal("- a\n- [ ] $0\n",
+		MarkdownList.insert_task("- a\ntask", 1, 4))
+end
+
+check('task on a prose line converts it in place') do
+	assert_equal("- a\n- [ ] note$0\n",
+		MarkdownList.insert_task("- a\nnote\n", 1, 4))
+end
+
+check('task on a plain item boxes it in place') do
+	assert_equal("- [ ] buy milk$0\n",
+		MarkdownList.insert_task("- buy milk", 0, 10))
+	assert_equal("1. [ ] x$0\n",
+		MarkdownList.insert_task("1. x", 0, 4))
+end
+
+check('task on a finished task inserts a fresh box below') do
+	assert_equal("- [ ] a\n- [ ] $0\n",
+		MarkdownList.insert_task("- [ ] a\n", 0, 7))
+	assert_equal("  - [x] a\n  - [ ] $0\n",
+		MarkdownList.insert_task("  - [x] a\n", 0, 9))
+end
+
+check('task on an empty box refills it') do
+	assert_equal("  - [ ] $0\n",
+		MarkdownList.insert_task("  - [ ]\n", 0, 6))
+end
+
+check('task never doubles a box on other markers') do
+	assert_equal("* [ ] x\n- [ ] $0\n",
+		MarkdownList.insert_task("* [ ] x\n", 0, 7))
+	assert_equal("1. [ ] x\n- [ ] $0\n",
+		MarkdownList.insert_task("1. [ ] x\n", 0, 8))
+end
+
+check('task converts the reported nested case in place') do
+	doc = "###GitHub-Markdown\n" \
+		"    - [x] task-list-checkboxes now up as closing #10  \n" \
+		"        - [ ] Delete README line about the Font Settings bundle (PR)\n" \
+		"        - [ ] task/done\n" \
+		"        - [ ] Preview-mode preference independent of the system appearance (issue on app + PR)\n" \
+		"task        existing\n"
+	want = "###GitHub-Markdown\n" \
+		"    - [x] task-list-checkboxes now up as closing #10  \n" \
+		"        - [ ] Delete README line about the Font Settings bundle (PR)\n" \
+		"        - [ ] task/done\n" \
+		"        - [ ] Preview-mode preference independent of the system appearance (issue on app + PR)\n" \
+		"        - [ ] existing$0\n"
+	assert_equal(want, MarkdownList.insert_task(doc, 5, 4))
+end
+
+check('task turns an empty bullet into a box') do
+	assert_equal("  - [ ] $0\n",
+		MarkdownList.insert_task("  - \n", 0, 4))
+end
+
+check('task with no list above keeps the caret indent') do
+	assert_equal("    - [ ] $0\n",
+		MarkdownList.insert_task("    \n", 0, 4))
+end
+
+check('task outside the text passes through') do
+	assert_equal("* a\n", MarkdownList.insert_task("* a\n", 5, 0))
+end
+
+check('task on the trailing line after a final newline') do
+	assert_equal("- a\n- [ ] $0\n",
+		MarkdownList.insert_task("- a\n", 1, 0))
+end
+
+check('task in an empty document starts a box') do
+	assert_equal("- [ ] $0\n",
+		MarkdownList.insert_task("", 0, 0))
+end
+
+check('task escapes content but not the cursor') do
+	out = MarkdownList.insert_task("* a$b\n\n", 1, 0) { |s| s.gsub("$", "\\$") }
+	assert_equal("* a\\$b\n- [ ] $0\n", out)
+end
+
 if $failures > 0
 	puts "#{$failures} failed"
 	exit 1

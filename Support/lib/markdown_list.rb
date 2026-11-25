@@ -210,4 +210,56 @@ module MarkdownList
     end
     out.join("\n")
   end
+
+  # Insert a "- [ ] " task item on the caret's line (`line` is a 0-based
+  # index, `col` a character column), aligned with the nearest list item
+  # at or above the caret. A typed trigger word immediately before the
+  # caret is excised; without one (menu use) the line is used as is. A
+  # blank line, a bare bullet, or an empty box is replaced by a fresh
+  # box. Anything else on the line is kept: a plain item or prose line
+  # is converted to a task in place with the caret at its end, while a
+  # finished task gets a fresh box on the line below. The $0 cursor
+  # marker bypasses the escape block. Output ends with newline.
+  def MarkdownList.insert_task(text, line, col, trigger = "task", &escape)
+    escape ||= ->(s) { s }
+    lines = text.lines.map(&:chomp)
+    lines << "" if line == lines.length
+    return lines.join("\n") + "\n" unless line.between?(0, lines.length - 1)
+    caret = lines[line].to_s
+    col = [[col.to_i, 0].max, caret.length].min
+    if caret[0...col].end_with?(trigger)
+      caret = caret[0...(col - trigger.length)] + caret[col..-1].to_s
+      col -= trigger.length
+    end
+    indent = nil
+    line.downto(0) do |i|
+      probe = (i == line) ? caret : lines[i]
+      parsed = parse_item_line(probe)
+      unless parsed.nil?
+        indent = parsed[:indent]
+        break
+      end
+    end
+    indent = caret[/\A[ \t]*/].to_s if indent.nil?
+    item = parse_item_line(caret)
+    boxed = item && item[:body].lstrip.match(/\A\[.\]\s*(.*)\z/m)
+    out = lines.map { |s| [s] }
+    if caret.strip.empty?
+      out[line] = ["#{indent}- [ ] ", :cursor]
+    elsif item && item[:body].strip.empty?
+      out[line] = ["#{item[:indent]}#{item[:core]} [ ] ", :cursor]
+    elsif boxed && boxed[1].strip.empty?
+      out[line] = ["#{item[:indent]}#{item[:core]} [ ] ", :cursor]
+    elsif boxed
+      out[line] = [caret]
+      out.insert(line + 1, ["#{item[:indent]}- [ ] ", :cursor])
+    elsif item
+      out[line] = ["#{item[:indent]}#{item[:core]} [ ] #{item[:body].strip}", :cursor]
+    else
+      out[line] = ["#{indent}- [ ] #{caret.strip}", :cursor]
+    end
+    out.map { |segs|
+      segs.map { |s| s == :cursor ? "$0" : escape.call(s) }.join
+    }.join("\n") + "\n"
+  end
 end
