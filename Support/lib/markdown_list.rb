@@ -262,4 +262,39 @@ module MarkdownList
       segs.map { |s| s == :cursor ? "$0" : escape.call(s) }.join
     }.join("\n") + "\n"
   end
+
+  # R counterpart of insert_task: task boxes in R files live in comments,
+  # so every insertion is "# - [ ] " at column 0 (mirroring done's R
+  # behavior). A blank line is replaced; a finished or checked box gets
+  # a fresh box on the line below; anything else on the line is kept and
+  # boxed in place with the caret at its end. The $0 cursor marker
+  # bypasses the escape block. Output ends with newline.
+  def MarkdownList.insert_rtask(text, line, col, trigger = "task", &escape)
+    escape ||= ->(s) { s }
+    lines = text.lines.map(&:chomp)
+    lines << "" if line == lines.length
+    return lines.join("\n") + "\n" unless line.between?(0, lines.length - 1)
+    caret = lines[line].to_s
+    col = [[col.to_i, 0].max, caret.length].min
+    if caret[0...col].end_with?(trigger)
+      caret = caret[0...(col - trigger.length)] + caret[col..-1].to_s
+      col -= trigger.length
+    end
+    out = lines.map { |s| [s] }
+    if caret.strip.empty?
+      out[line] = ["# - [ ] ", :cursor]
+    elsif (m = caret.match(/\A\s*#\s*(?:[-*+]|\d+[.)])?\s*\[([ xX✓])\]\s*(.*)\z/m)) && !m[2].strip.empty?
+      out[line] = [caret]
+      out.insert(line + 1, ["# - [ ] ", :cursor])
+    elsif caret.match(/\A\s*#\s*(?:[-*+]|\d+[.)])?\s*\[[ xX✓]\]\s*\z/m)
+      out[line] = ["# - [ ] ", :cursor]
+    elsif (m = caret.match(/\A\s*#\s*((?:[-*+]|\d+[.)])\s+)?(.*)\z/m))
+      out[line] = ["# #{m[1] || "- "}[ ] #{m[2].strip}", :cursor]
+    else
+      out[line] = ["# - [ ] #{caret.strip}", :cursor]
+    end
+    out.map { |segs|
+      segs.map { |s| s == :cursor ? "$0" : escape.call(s) }.join
+    }.join("\n") + "\n"
+  end
 end

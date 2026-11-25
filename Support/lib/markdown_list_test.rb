@@ -310,6 +310,45 @@ check('task escapes content but not the cursor') do
 	assert_equal("* a\\$b\n- [ ] $0\n", out)
 end
 
+check('rtask on a blank line starts a guarded box') do
+	assert_equal("# - [ ] $0\n",
+		MarkdownList.insert_rtask("\n", 0, 0))
+end
+
+check('rtask on a finished or checked box inserts below') do
+	assert_equal("# - [ ] a\n# - [ ] $0\n",
+		MarkdownList.insert_rtask("# - [ ] a\n", 0, 9))
+	assert_equal("# - [x] a\n# - [ ] $0\n",
+		MarkdownList.insert_rtask("# - [x] a\n", 0, 9))
+end
+
+check('rtask on an empty box refills it') do
+	assert_equal("# - [ ] $0\n",
+		MarkdownList.insert_rtask("# - [ ]\n", 0, 7))
+end
+
+check('rtask boxes comment items and prose in place') do
+	assert_equal("# - [ ] buy$0\n",
+		MarkdownList.insert_rtask("# - buy\n", 0, 7))
+	assert_equal("# - [ ] note$0\n",
+		MarkdownList.insert_rtask("# note\n", 0, 6))
+end
+
+check('rtask comments code lines into tasks') do
+	assert_equal("# - [ ] x <- 1$0\n",
+		MarkdownList.insert_rtask("x <- 1\n", 0, 6))
+end
+
+check('rtask excises a typed trigger') do
+	assert_equal("# - [ ] $0\n",
+		MarkdownList.insert_rtask("task\n", 0, 4))
+end
+
+check('rtask on the trailing line after a final newline') do
+	assert_equal("# - [ ] a\n# - [ ] $0\n",
+		MarkdownList.insert_rtask("# - [ ] a\n", 1, 0))
+end
+
 if $failures > 0
 	puts "#{$failures} failed"
 	exit 1
