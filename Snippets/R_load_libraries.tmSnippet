@@ -7,7 +7,7 @@
 libs("jtools", "ggplot2", "car", "lme4", "emmeans", "afex", "cowplot", "visreg", "pwr", "memisc", "hrbrthemes")
 </string>
 	<key>name</key>
-	<string>Libraries</string>
+	<string>Libs</string>
 	<key>scope</key>
 	<string>source.r</string>
 	<key>tabTrigger</key>

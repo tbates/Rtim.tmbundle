@@ -39,8 +39,10 @@ end
 	<string>selection</string>
 	<key>inputFormat</key>
 	<string>text</string>
+	<key>isDisabled</key>
+	<true/>
 	<key>name</key>
-	<string>TODO task</string>
+	<string>Insert task</string>
 	<key>outputCaret</key>
 	<string>afterOutput</string>
 	<key>outputFormat</key>

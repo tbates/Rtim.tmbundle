@@ -17,14 +17,16 @@
 			<string>E9B671A6-1662-4570-8774-7AB9B2D47607</string>
 			<string>7E428440-5FC8-4367-B2DE-007389CE207E</string>
 			<string>BB2A3619-622D-416A-B387-8BE4154B44B8</string>
+			<string>0E13D655-0E23-4A54-9ECC-5BA213F9C9E9</string>
 			<string>B03BB508-410C-4786-85E3-EF088984246A</string>
 			<string>C7C392EB-8275-4236-AF68-B11E1A8774A4</string>
 			<string>FB6B841C-06AA-4242-B2E7-EC071851C048</string>
+			<string>3E27AE94-9628-4D54-B446-9EB89A120DFB</string>
 			<string>5508962C-8547-4257-82D2-BC5085E89013</string>
+			<string>E66FA900-D256-4599-AB2C-AD4D04F40E02</string>
 			<string>9B1FCD41-42BB-4405-BAFC-2F7763A0FC14</string>
 			<string>CC89A8D8-CBBD-4A78-8FF2-69AD5DF91B2E</string>
 			<string>E31AD1DD-373D-4301-9AFD-1B95D018D5B2</string>
-			<string>E66FA900-D256-4599-AB2C-AD4D04F40E02</string>
 			<string>7FBA7991-CD5D-4BEC-A6F5-6F0BFD531556</string>
 			<string>06F6CAD7-D6EA-4A40-BF92-E345E8F29190</string>
 			<string>B6F10E92-C55B-49D0-ABF2-E177F309A813</string>
@@ -58,6 +60,20 @@
 				<key>name</key>
 				<string>TM Development</string>
 			</dict>
+			<key>0E13D655-0E23-4A54-9ECC-5BA213F9C9E9</key>
+			<dict>
+				<key>items</key>
+				<array>
+					<string>BDF27CE4-251A-4F66-B884-3AB19D7C6751</string>
+					<string>FE3DAEA5-A3A7-4906-B6B4-1C2F892F652D</string>
+					<string>06824056-A426-4583-82CE-A9738B39F11F</string>
+					<string>52C2937A-50A5-4A5C-BCA0-2DA181BA89A5</string>
+					<string>9BA8D22E-6F6E-4049-ADD6-88898E06CE62</string>
+					<string>2A83C13F-31D7-4D88-93F5-2AC6AC4D6B95</string>
+				</array>
+				<key>name</key>
+				<string>data</string>
+			</dict>
 			<key>1C361765-0167-41E3-8DA3-B0ECBFA69A7D</key>
 			<dict>
 				<key>items</key>
@@ -71,13 +87,21 @@
 				<key>name</key>
 				<string>reshape</string>
 			</dict>
+			<key>3E27AE94-9628-4D54-B446-9EB89A120DFB</key>
+			<dict>
+				<key>items</key>
+				<array>
+					<string>D142CEE5-7E15-4518-9BAA-5C0D0F6A4F4E</string>
+					<string>49C2D2E1-BC9E-4F44-B016-F77EEEFFA64F</string>
+				</array>
+				<key>name</key>
+				<string>umx OpenMx</string>
+			</dict>
 			<key>5508962C-8547-4257-82D2-BC5085E89013</key>
 			<dict>
 				<key>items</key>
 				<array>
-					<string>62B5A9B4-0B15-43AD-A7CF-AFF3773D8BB2</string>
 					<string>8BB45E0D-1249-4391-9552-2FE8EA225AE6</string>
-					<string>24D2F81D-2EE2-4C43-982E-06E6A586B1A0</string>
 					<string>F0B1B5D9-8775-4D6E-9AEE-9F0A855562F4</string>
 					<string>BF96EC5A-EC41-4C1B-8A1C-CFC981C53AC7</string>
 					<string>EF8E994C-F721-4594-B67C-63B97140ED92</string>
@@ -117,7 +141,6 @@
 					<string>04931D12-F9AC-4B6B-9E6C-644B7CFCD7CB</string>
 					<string>91C2F5FE-5110-4E81-9A42-B30B84B978BF</string>
 					<string>CEAD359E-166F-4A1D-AC9F-2257F7BAE668</string>
-					<string>AED49967-3FE4-45F1-BCE8-6DB84513EB85</string>
 					<string>A9482998-0340-44AA-B87D-86CB462F952C</string>
 					<string>B2345092-190C-4658-98EB-68202BF38C64</string>
 					<string>8E0C5B67-373E-4DF2-AFA4-2332246F79D3</string>
@@ -131,6 +154,7 @@
 					<string>DED2B784-6795-499A-843D-33D4AA628080</string>
 					<string>CEB068AC-B01B-48CD-B48B-78CA470E0752</string>
 					<string></string>
+					<string>9EFE575D-A407-42C1-BA40-998A227B7178</string>
 				</array>
 				<key>name</key>
 				<string>Markdown</string>
@@ -256,11 +280,9 @@
 					<string>F81E3B84-8092-44EC-A991-5509841B53A6</string>
 					<string>B0AD9693-5726-431F-860F-73687B7A4B76</string>
 					<string>------------------------------------</string>
-					<string>49C2D2E1-BC9E-4F44-B016-F77EEEFFA64F</string>
 					<string>76F054F4-8368-4F06-9EE2-632F74AB29FF</string>
 					<string>C3D3ED88-AA8A-4BD8-86F4-8E0DCA7AC454</string>
 					<string>193DE262-BD66-4CFA-922C-8583CE689D69</string>
-					<string>3D1CA889-3B9D-4848-82F6-F66B7902CB04</string>
 					<string>2AEEEB3F-E57A-46CF-8126-0A8C7C5CAD4A</string>
 					<string>D8665DB9-7A62-4FEE-BCA6-A0AFDA4D2B55</string>
 					<string>------------------------------------</string>
@@ -277,6 +299,9 @@
 					<string>8AAC8D36-34A8-4D7E-AD92-33AAAAB3ABA1</string>
 					<string>857104F2-4E96-4F4A-A667-D1A5883A2175</string>
 					<string>F1F2D6C4-AEF5-4A99-9A0D-7F138BC67A24</string>
+					<string>AED49967-3FE4-45F1-BCE8-6DB84513EB85</string>
+					<string>62B5A9B4-0B15-43AD-A7CF-AFF3773D8BB2</string>
+					<string>2607B4D9-899A-4B46-AD90-C746AD8EE834</string>
 				</array>
 				<key>name</key>
 				<string>Misc</string>
@@ -287,14 +312,8 @@
 				<array>
 					<string>37FCB969-E384-4BFB-A53B-567FEC741ED4</string>
 					<string>255E0BBC-817A-4E7A-B22A-F6E5BFB710FD</string>
-					<string>06824056-A426-4583-82CE-A9738B39F11F</string>
 					<string>19BC4062-C828-49E6-9641-25F7AC109D9F</string>
-					<string>BDF27CE4-251A-4F66-B884-3AB19D7C6751</string>
-					<string>FE3DAEA5-A3A7-4906-B6B4-1C2F892F652D</string>
 					<string>0F41F370-387A-4A17-BBE4-04887D2C1F44</string>
-					<string>52C2937A-50A5-4A5C-BCA0-2DA181BA89A5</string>
-					<string>9BA8D22E-6F6E-4049-ADD6-88898E06CE62</string>
-					<string>2A83C13F-31D7-4D88-93F5-2AC6AC4D6B95</string>
 					<string>25C55785-E280-4AF0-BC8D-43584ECF4AA0</string>
 					<string>5FA9FD68-EB9E-4FFC-BCD6-9BA8A1294EA2</string>
 					<string>1C361765-0167-41E3-8DA3-B0ECBFA69A7D</string>
@@ -302,6 +321,7 @@
 					<string>DEE7D001-E2FD-4537-88B8-630A17E33D1B</string>
 					<string>0F48AE18-50E3-4DD0-8547-8278273CFA3E</string>
 					<string>A03136EF-5555-418E-B5F4-D37A8F31CCB5</string>
+					<string>3D1CA889-3B9D-4848-82F6-F66B7902CB04</string>
 				</array>
 				<key>name</key>
 				<string>Core R functions</string>
@@ -332,7 +352,6 @@
 					<string>0FA029BD-0BC0-4DCE-9FBB-62B83C3E2DAC</string>
 					<string>B16CC354-7D96-404A-8DA8-850704D84387</string>
 					<string>F4FA9D95-2A4C-41D0-9808-1ACDFD3C913B</string>
-					<string>F3ABF162-9453-48AB-95C2-396D09AD794D</string>
 					<string>E3155F16-1FA0-4CF9-902B-FF3C5E5262BE</string>
 				</array>
 				<key>name</key>
@@ -439,7 +458,6 @@
 					<string>491CAEB6-61A3-4176-B8E0-144B756302BB</string>
 					<string>1DEFE51F-7522-4C6E-A2A7-E46FC0998011</string>
 					<string>CBE7A6B1-67F5-49D5-9845-165FC932DD3C</string>
-					<string>F45ABC50-E474-49DA-B5E8-937C4922EF0C</string>
 				</array>
 				<key>name</key>
 				<string>Symbols</string>
