@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>beforeRunningCommand</key>
+	<string>nop</string>
+	<key>command</key>
+	<string>#!/usr/bin/env ruby -wEutf-8
+# Trigger the cached GenomicMx binary builds on tbates/umx, then report
+# the new run. Polls until the dispatched run appears: a bare
+# `gh run list` right after dispatch would show the previous run.
+require "json"
+require "open3"
+require "time"
+
+REPO = "tbates/umx"
+WORKFLOW = "publish-genomicmx.yml"
+
+def find_gh
+  ENV.fetch("PATH", "").split(":").each do |dir|
+    p = File.join(dir, "gh")
+    return p if File.executable?(p)
+  end
+  ["/opt/homebrew/bin/gh", "/usr/local/bin/gh"].each do |p|
+    return p if File.executable?(p)
+  end
+  nil
+end
+
+gh = find_gh
+unless gh
+  puts "gh not found (checked PATH, /opt/homebrew/bin, /usr/local/bin)."
+  exit 1
+end
+
+started = Time.now
+out, st = Open3.capture2e(gh, "workflow", "run", WORKFLOW, "--repo", REPO)
+unless st.success?
+  puts "dispatch failed:\n#{out}"
+  exit st.exitstatus
+end
+
+grace = started - 30
+run = nil
+20.times do
+  sleep 3
+  json, st = Open3.capture2e(gh, "run", "list", "--repo", REPO,
+    "--workflow", WORKFLOW, "--limit", "1",
+    "--json", "url,status,conclusion,createdAt,headBranch")
+  next unless st.success?
+  cand = JSON.parse(json)[0]
+  next unless cand
+  begin
+    next if Time.parse(cand["createdAt"]) &lt; grace
+  rescue ArgumentError
+    next
+  end
+  run = cand
+  break
+end
+
+unless run
+  puts "dispatched, but the new run did not appear within a minute."
+  puts "Check: https://github.com/#{REPO}/actions/workflows/#{WORKFLOW}"
+  exit 1
+end
+
+puts "GenomicMx binaries: #{run["status"]}/#{run["conclusion"] || "pending"} (#{run["headBranch"]})"
+puts run["url"]
+</string>
+	<key>input</key>
+	<string>none</string>
+	<key>inputFormat</key>
+	<string>text</string>
+	<key>name</key>
+	<string>gh GenomicMx build binary dls</string>
+	<key>outputCaret</key>
+	<string>afterOutput</string>
+	<key>outputFormat</key>
+	<string>text</string>
+	<key>outputLocation</key>
+	<string>toolTip</string>
+	<key>uuid</key>
+	<string>E9D08502-2E1D-4723-91C2-60ABC9535664</string>
+	<key>version</key>
+	<integer>2</integer>
+</dict>
+</plist>
