@@ -4,6 +4,8 @@
 <dict>
 	<key>content</key>
 	<string>(?!${1:negative_look_ahead_for})</string>
+	<key>isDisabled</key>
+	<true/>
 	<key>name</key>
 	<string>Negative look-ahead</string>
 	<key>scope</key>

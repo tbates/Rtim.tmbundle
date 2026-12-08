@@ -4,6 +4,8 @@
 <dict>
 	<key>content</key>
 	<string>(?'${1:group_name}'${2:reg_exp}) \k&lt;$1&gt;</string>
+	<key>isDisabled</key>
+	<true/>
 	<key>name</key>
 	<string>Named-group</string>
 	<key>scope</key>

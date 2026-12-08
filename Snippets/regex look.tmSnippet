@@ -4,6 +4,8 @@
 <dict>
 	<key>content</key>
 	<string>(?=${1:look_ahead_for})</string>
+	<key>isDisabled</key>
+	<true/>
 	<key>name</key>
 	<string>Look-ahead</string>
 	<key>scope</key>

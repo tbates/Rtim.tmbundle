@@ -71,6 +71,9 @@
 					<string>52C2937A-50A5-4A5C-BCA0-2DA181BA89A5</string>
 					<string>9BA8D22E-6F6E-4049-ADD6-88898E06CE62</string>
 					<string>2A83C13F-31D7-4D88-93F5-2AC6AC4D6B95</string>
+					<string>A03136EF-5555-418E-B5F4-D37A8F31CCB5</string>
+					<string>1C361765-0167-41E3-8DA3-B0ECBFA69A7D</string>
+					<string>FDBC0CF5-5C40-462D-A549-6C9ACD1F5B7B</string>
 				</array>
 				<key>name</key>
 				<string>data</string>
@@ -94,6 +97,7 @@
 				<array>
 					<string>D142CEE5-7E15-4518-9BAA-5C0D0F6A4F4E</string>
 					<string>49C2D2E1-BC9E-4F44-B016-F77EEEFFA64F</string>
+					<string>9EFE575D-A407-42C1-BA40-998A227B7178</string>
 				</array>
 				<key>name</key>
 				<string>umx OpenMx</string>
@@ -150,12 +154,10 @@
 					<string>EAB95F98-E67E-459D-9D71-D11AD243699B</string>
 					<string>81EE56B3-6E80-457F-A3BB-5274ECDD9E37</string>
 					<string>ECF95C69-08CD-450F-80A8-344ABAA0355D</string>
-					<string>1E9F7153-B12F-4E45-BEE7-EA221FFC4AE4</string>
 					<string>1DD138D0-6AFB-4D39-801F-0CDEBBA1F1C0</string>
 					<string>DED2B784-6795-499A-843D-33D4AA628080</string>
 					<string>CEB068AC-B01B-48CD-B48B-78CA470E0752</string>
 					<string></string>
-					<string>9EFE575D-A407-42C1-BA40-998A227B7178</string>
 				</array>
 				<key>name</key>
 				<string>Markdown</string>
@@ -317,11 +319,8 @@
 					<string>0F41F370-387A-4A17-BBE4-04887D2C1F44</string>
 					<string>25C55785-E280-4AF0-BC8D-43584ECF4AA0</string>
 					<string>5FA9FD68-EB9E-4FFC-BCD6-9BA8A1294EA2</string>
-					<string>1C361765-0167-41E3-8DA3-B0ECBFA69A7D</string>
-					<string>FDBC0CF5-5C40-462D-A549-6C9ACD1F5B7B</string>
 					<string>DEE7D001-E2FD-4537-88B8-630A17E33D1B</string>
 					<string>0F48AE18-50E3-4DD0-8547-8278273CFA3E</string>
-					<string>A03136EF-5555-418E-B5F4-D37A8F31CCB5</string>
 					<string>3D1CA889-3B9D-4848-82F6-F66B7902CB04</string>
 				</array>
 				<key>name</key>
@@ -459,6 +458,7 @@
 					<string>491CAEB6-61A3-4176-B8E0-144B756302BB</string>
 					<string>1DEFE51F-7522-4C6E-A2A7-E46FC0998011</string>
 					<string>CBE7A6B1-67F5-49D5-9845-165FC932DD3C</string>
+					<string>1E9F7153-B12F-4E45-BEE7-EA221FFC4AE4</string>
 				</array>
 				<key>name</key>
 				<string>Symbols</string>
