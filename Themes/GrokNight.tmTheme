@@ -90,6 +90,17 @@
 		</dict>
 		<dict>
 			<key>name</key>
+			<string>Constant Character Escape</string>
+			<key>scope</key>
+			<string>constant.character.escape</string>
+			<key>settings</key>
+			<dict>
+				<key>foreground</key>
+				<string>#89ddff</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>name</key>
 			<string>Entity (Class, Function, Tag)</string>
 			<key>scope</key>
 			<string>entity</string>
@@ -108,6 +119,28 @@
 			<dict>
 				<key>foreground</key>
 				<string>#7aa2f7</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>name</key>
+			<string>Entity Name Type</string>
+			<key>scope</key>
+			<string>entity.name.type</string>
+			<key>settings</key>
+			<dict>
+				<key>foreground</key>
+				<string>#e0af68</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>name</key>
+			<string>Entity Name Namespace</string>
+			<key>scope</key>
+			<string>entity.name.namespace</string>
+			<key>settings</key>
+			<dict>
+				<key>foreground</key>
+				<string>#7dcfff</string>
 			</dict>
 		</dict>
 		<dict>
@@ -191,6 +224,17 @@
 		</dict>
 		<dict>
 			<key>name</key>
+			<string>Property Name (JSON/YAML/CSS)</string>
+			<key>scope</key>
+			<string>support.type.property-name</string>
+			<key>settings</key>
+			<dict>
+				<key>foreground</key>
+				<string>#7aa2f7</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>name</key>
 			<string>Variable</string>
 			<key>scope</key>
 			<string>variable</string>
@@ -209,6 +253,17 @@
 			<dict>
 				<key>foreground</key>
 				<string>#e0af68</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>name</key>
+			<string>Variable Property</string>
+			<key>scope</key>
+			<string>variable.other.property</string>
+			<key>settings</key>
+			<dict>
+				<key>foreground</key>
+				<string>#7dcfff</string>
 			</dict>
 		</dict>
 		<dict>
@@ -246,6 +301,17 @@
 			<dict>
 				<key>background</key>
 				<string>#24242460</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>name</key>
+			<string>Embedded Punctuation</string>
+			<key>scope</key>
+			<string>punctuation.section.embedded</string>
+			<key>settings</key>
+			<dict>
+				<key>foreground</key>
+				<string>#f7768e</string>
 			</dict>
 		</dict>
 		<dict>
@@ -372,6 +438,19 @@
 		</dict>
 		<dict>
 			<key>name</key>
+			<string>Markup: Raw</string>
+			<key>scope</key>
+			<string>markup.raw, markup.raw.inline</string>
+			<key>settings</key>
+			<dict>
+				<key>background</key>
+				<string>#202020</string>
+				<key>foreground</key>
+				<string>#9ece6a</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>name</key>
 			<string>Markup: Raw Block</string>
 			<key>scope</key>
 			<string>markup.raw.block</string>
@@ -379,19 +458,8 @@
 			<dict>
 				<key>background</key>
 				<string>#24242460</string>
-			</dict>
-		</dict>
-		<dict>
-			<key>name</key>
-			<string>Markup: Raw Inline</string>
-			<key>scope</key>
-			<string>markup.raw.inline</string>
-			<key>settings</key>
-			<dict>
-				<key>background</key>
-				<string>#202020</string>
 				<key>foreground</key>
-				<string>#9ece6a</string>
+				<string>#e1e1e1</string>
 			</dict>
 		</dict>
 		<dict>
@@ -411,13 +479,13 @@
 			<key>name</key>
 			<string>Markup: Strikethrough</string>
 			<key>scope</key>
-			<string>markup.other.strikethrough</string>
+			<string>markup.strikethrough, markup.other.strikethrough</string>
 			<key>settings</key>
 			<dict>
 				<key>fontStyle</key>
 				<string>strikethrough</string>
 				<key>foreground</key>
-				<string>#6c6c6c</string>
+				<string>#808080</string>
 			</dict>
 		</dict>
 		<dict>
@@ -440,6 +508,276 @@
 			<dict>
 				<key>foreground</key>
 				<string>#6c6c6c</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>name</key>
+			<string>Regexp: Base</string>
+			<key>scope</key>
+			<string>source.regexp</string>
+			<key>settings</key>
+			<dict>
+				<key>foreground</key>
+				<string>#e1e1e1</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>name</key>
+			<string>Regexp: String Literal</string>
+			<key>scope</key>
+			<string>string.regexp</string>
+			<key>settings</key>
+			<dict>
+				<key>foreground</key>
+				<string>#7dcfff</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>name</key>
+			<string>Regexp: Anchor</string>
+			<key>scope</key>
+			<string>keyword.control.anchor.regexp</string>
+			<key>settings</key>
+			<dict>
+				<key>fontStyle</key>
+				<string>bold</string>
+				<key>foreground</key>
+				<string>#f7768e</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>name</key>
+			<string>Regexp: Positive Assertion</string>
+			<key>scope</key>
+			<string>meta.assertion.look-ahead.regexp, meta.assertion.look-behind.regexp</string>
+			<key>settings</key>
+			<dict>
+				<key>foreground</key>
+				<string>#7dcfff</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>name</key>
+			<string>Regexp: Negative Assertion</string>
+			<key>scope</key>
+			<string>meta.assertion.negative-look-ahead.regexp, meta.assertion.negative-look-behind.regexp</string>
+			<key>settings</key>
+			<dict>
+				<key>foreground</key>
+				<string>#f7768e</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>name</key>
+			<string>Regexp: Alternation</string>
+			<key>scope</key>
+			<string>keyword.operator.or.regexp</string>
+			<key>settings</key>
+			<dict>
+				<key>foreground</key>
+				<string>#bb9af7</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>name</key>
+			<string>Regexp: Quantifier &amp; Intersection</string>
+			<key>scope</key>
+			<string>keyword.operator.quantifier.regexp, keyword.operator.intersection.regexp</string>
+			<key>settings</key>
+			<dict>
+				<key>foreground</key>
+				<string>#89ddff</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>name</key>
+			<string>Regexp: Negation</string>
+			<key>scope</key>
+			<string>keyword.operator.negation.regexp</string>
+			<key>settings</key>
+			<dict>
+				<key>foreground</key>
+				<string>#f7768e</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>name</key>
+			<string>Regexp: Group &amp; Class Delimiters</string>
+			<key>scope</key>
+			<string>punctuation.definition.group.regexp, punctuation.definition.character-class.regexp</string>
+			<key>settings</key>
+			<dict>
+				<key>foreground</key>
+				<string>#6c6c6c</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>name</key>
+			<string>Regexp: Group Options &amp; Back-References</string>
+			<key>scope</key>
+			<string>keyword.other.group-options.regexp, keyword.other.back-reference.regexp, keyword.other.back-reference.named.regexp</string>
+			<key>settings</key>
+			<dict>
+				<key>foreground</key>
+				<string>#bb9af7</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>name</key>
+			<string>Regexp: Option Toggle</string>
+			<key>scope</key>
+			<string>keyword.other.option-toggle.regexp</string>
+			<key>settings</key>
+			<dict>
+				<key>fontStyle</key>
+				<string>italic</string>
+				<key>foreground</key>
+				<string>#6c6c6c</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>name</key>
+			<string>Regexp: Group Name</string>
+			<key>scope</key>
+			<string>entity.name.section.group.regexp</string>
+			<key>settings</key>
+			<dict>
+				<key>foreground</key>
+				<string>#7aa2f7</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>name</key>
+			<string>Regexp: Back-Reference Name</string>
+			<key>scope</key>
+			<string>entity.name.section.back-reference</string>
+			<key>settings</key>
+			<dict>
+				<key>fontStyle</key>
+				<string>italic</string>
+				<key>foreground</key>
+				<string>#7aa2f7</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>name</key>
+			<string>Regexp: Character Class Escape</string>
+			<key>scope</key>
+			<string>constant.character.character-class.regexp</string>
+			<key>settings</key>
+			<dict>
+				<key>foreground</key>
+				<string>#e0af68</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>name</key>
+			<string>Regexp: POSIX Class</string>
+			<key>scope</key>
+			<string>constant.other.character-class.posix.regexp</string>
+			<key>settings</key>
+			<dict>
+				<key>foreground</key>
+				<string>#7dcfff</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>name</key>
+			<string>Regexp: Character Set</string>
+			<key>scope</key>
+			<string>constant.other.character-class.set.regexp</string>
+			<key>settings</key>
+			<dict>
+				<key>foreground</key>
+				<string>#9ece6a</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>name</key>
+			<string>Regexp: Character Range &amp; Numeric</string>
+			<key>scope</key>
+			<string>constant.other.character-class.range.regexp, constant.character.numeric.regexp</string>
+			<key>settings</key>
+			<dict>
+				<key>foreground</key>
+				<string>#ff9e64</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>name</key>
+			<string>Regexp: Backslash Escape</string>
+			<key>scope</key>
+			<string>constant.character.escape.backslash.regexp</string>
+			<key>settings</key>
+			<dict>
+				<key>foreground</key>
+				<string>#89ddff</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>name</key>
+			<string>FormatString: Placeholder</string>
+			<key>scope</key>
+			<string>variable.other.placeholder.format-string</string>
+			<key>settings</key>
+			<dict>
+				<key>foreground</key>
+				<string>#ff9e64</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>name</key>
+			<string>FormatString: Placeholder Delimiters</string>
+			<key>scope</key>
+			<string>punctuation.definition.placeholder.format-string</string>
+			<key>settings</key>
+			<dict>
+				<key>foreground</key>
+				<string>#6c6c6c</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>name</key>
+			<string>FormatString: Transformation</string>
+			<key>scope</key>
+			<string>keyword.operator.transformation.format-string</string>
+			<key>settings</key>
+			<dict>
+				<key>foreground</key>
+				<string>#bb9af7</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>name</key>
+			<string>FormatString: Conditional</string>
+			<key>scope</key>
+			<string>keyword.operator.conditional.format-string</string>
+			<key>settings</key>
+			<dict>
+				<key>foreground</key>
+				<string>#89ddff</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>name</key>
+			<string>FormatString: String</string>
+			<key>scope</key>
+			<string>string.unquoted.format-string</string>
+			<key>settings</key>
+			<dict>
+				<key>foreground</key>
+				<string>#9ece6a</string>
+			</dict>
+		</dict>
+		<dict>
+			<key>name</key>
+			<string>FormatString: Escape</string>
+			<key>scope</key>
+			<string>constant.character.escape.format-string</string>
+			<key>settings</key>
+			<dict>
+				<key>foreground</key>
+				<string>#89ddff</string>
 			</dict>
 		</dict>
 	</array>
