@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>content</key>
+	<string>Inline maths sits inside a sentence, like \$E = mc^2\$ or the mean \$\\bar{x} = \\frac{1}{n}\\sum_{i=1}^{n} x_i\$, and keeps flowing with the paragraph around it so that line breaking, justification and wrapping can be judged over a few lines of ordinary prose.
+
+\$\$
+\\hat{\\beta} = (X^{\\top}X)^{-1}X^{\\top}y, \\qquad \\sigma^2 = \\frac{\\sum_{i=1}^{n}(y_i - \\hat{y}_i)^2}{n - p}
+\$\$
+
+A final short paragraph after the display equation, with a fraction \$\\frac{a+b}{c+d}\$ and a square root \$\\sqrt{x^2 + y^2}\$ inline, to check the spacing before and after a big maths blob.
+</string>
+	<key>name</key>
+	<string>Insert maths (inline + display)</string>
+	<key>scope</key>
+	<string>text.html.markdown</string>
+	<key>tabTrigger</key>
+	<string>math</string>
+	<key>uuid</key>
+	<string>8B92C452-2F20-431D-AA83-44DA460DB010</string>
+</dict>
+</plist>
