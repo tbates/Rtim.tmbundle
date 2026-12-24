@@ -3,7 +3,8 @@
 <plist version="1.0">
 <dict>
 	<key>content</key>
-	<string>cd /Users/timothybates/bin/OpenMx &amp;&amp; R --vanilla --slave -f inst/tools/testModels.R &gt; ~/passing-nightly-$(date +%F).log 2&gt;&amp;1</string>
+	<string>cd /Users/timothybates/bin/OpenMx &amp;&amp; R --vanilla --slave -f inst/tools/testModels.R --args nightly &gt; ~/passing-nightly-$(date +%F).log 2&gt;&amp;1
+</string>
 	<key>name</key>
 	<string>run GenomixMx models passing</string>
 	<key>uuid</key>
